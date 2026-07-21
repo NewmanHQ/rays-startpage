@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink: #1F2B33;
+    --ink-soft: #4A5A63;
+    --denim: #3D5A73;
+    --denim-deep: #2C4356;
+    --moss: #5E7D66;
+    --rust: #B5533C;
+    --card: rgba(255,255,255,0.55);
+    --card-border: rgba(31,43,51,0.10);
+    --bg-1: #DCE6E4;
+    --bg-2: #EFF2ED;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    margin:0;
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:linear-gradient(160deg,var(--bg-1),var(--bg-2));
+    background-attachment:fixed;
+    transition:background 3s ease;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+
+  /* Top-right utility row */
+  .topbar{
+    width:100%;
+    max-width:1000px;
+    display:flex;
+    justify-content:flex-end;
+    padding:20px 24px 0;
+  }
+  .edit-toggle{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12px;
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    color:var(--ink-soft);
+    padding:7px 14px;
+    border-radius:20px;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:background .2s ease, color .2s ease;
+  }
+  .edit-toggle:hover{background:rgba(255,255,255,0.8); color:var(--ink);}
+  .edit-toggle.active{background:var(--denim); color:#fff; border-color:var(--denim);}
+
+  main{
+    width:100%;
+    max-width:760px;
+    padding:16px 24px 60px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+
+  /* Hero: greeting + clock */
+  .hero{ text-align:center; margin:36px 0 30px; }
+  .greeting{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    font-size:22px;
+    color:var(--ink-soft);
+    margin:0 0 4px;
+    font-style:italic;
+  }
+  .clock{
+    font-family:'Fraunces',serif;
+    font-weight:300;
+    font-size:88px;
+    line-height:1;
+    letter-spacing:-0.02em;
+    margin:0;
+  }
+  .date{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+    text-transform:uppercase;
+    margin-top:10px;
+  }
+
+  /* Search */
+  .search-form{
+    width:100%;
+    max-width:560px;
+    margin:8px 0 34px;
+  }
+  .search-box{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:28px;
+    padding:14px 22px;
+    backdrop-filter:blur(6px);
+    transition:box-shadow .2s ease, background .2s ease;
+  }
+  .search-box:focus-within{
+    background:rgba(255,255,255,0.85);
+    box-shadow:0 6px 24px rgba(31,43,51,0.10);
+  }
+  .search-box svg{flex-shrink:0; opacity:0.5;}
+  .search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    background:transparent;
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+  }
+  .search-box input::placeholder{color:#8A959B;}
+
+  /* Weather chip */
+  .weather-chip{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:16px;
+    padding:10px 18px;
+    margin-bottom:34px;
+    font-size:14px;
+    backdrop-filter:blur(6px);
+  }
+  .weather-chip .icon{font-size:20px;}
+  .weather-chip .temp{font-family:'IBM Plex Mono',monospace; font-weight:500;}
+  .weather-chip .desc{color:var(--ink-soft);}
+  .weather-chip.muted{color:var(--ink-soft); font-style:italic;}
+
+  /* Links grid */
+  section.block{ width:100%; margin-bottom:30px; }
+  .block-label{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin:0 0 12px 4px;
+  }
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(120px,1fr));
+    gap:12px;
+  }
+  .tile{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:16px 10px;
+    text-decoration:none;
+    color:var(--ink);
+    font-size:13px;
+    font-weight:500;
+    text-align:center;
+    backdrop-filter:blur(6px);
+    transition:transform .15s ease, background .15s ease;
+  }
+  .tile:hover{ background:rgba(255,255,255,0.85); transform:translateY(-2px); }
+  .tile .favicon{ width:20px; height:20px; border-radius:5px; }
+  .tile .initial{
+    width:20px; height:20px; border-radius:5px;
+    background:var(--denim); color:#fff;
+    font-size:11px; font-weight:600;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .tile .remove{
+    position:absolute; top:4px; right:4px;
+    width:18px; height:18px;
+    border-radius:50%;
+    background:var(--rust); color:#fff;
+    border:none; font-size:11px; line-height:1;
+    cursor:pointer;
+    display:none;
+    align-items:center; justify-content:center;
+  }
+  body.editing .tile .remove{ display:flex; }
+  body.editing .tile{ cursor:default; }
+
+  .add-tile{
+    display:flex; align-items:center; justify-content:center;
+    background:transparent;
+    border:1.5px dashed var(--card-border);
+    border-radius:14px;
+    padding:16px 10px;
+    color:var(--ink-soft);
+    font-size:24px;
+    cursor:pointer;
+    display:none;
+  }
+  body.editing .add-tile{ display:flex; }
+  .add-tile:hover{ border-color:var(--denim); color:var(--denim); }
+
+  /* Add-link form (modal-ish, inline) */
+  .add-form{
+    display:none;
+    grid-column:1/-1;
+    background:var(--card);
+    border:1px solid var(--card-border);
+    border-radius:14px;
+    padding:16px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .add-form.open{ display:flex; }
+  .add-form input{
+    flex:1; min-width:140px;
+    padding:9px 12px;
+    border-radius:8px;
+    border:1px solid var(--card-border);
+    font-family:'Inter',sans-serif;
+    font-size:13px;
+    background:rgba(255,255,255,0.7);
+    outline:none;
+  }
+  .add-form button{
+    padding:9px 16px;
+    border-radius:8px;
+    border:none;
+    background:var(--denim);
+    color:#fff;
+    font-size:13px;
+    font-weight:500;
+    cursor:pointer;
+  }
+  .add-form button:hover{ background:var(--denim-deep); }
+
+  footer{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11px;
+    color:var(--ink-soft);
+    opacity:0.6;
+    padding-bottom:20px;
+  }
+
+  @media (max-width:480px){
+    .clock{ font-size:56px; }
+    main{ padding:8px 16px 40px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <button class="edit-toggle" id="editToggle">Edit page</button>
+</div>
+
+<main>
+  <div class="hero">
+    <p class="greeting" id="greeting">Good morning</p>
+    <h1 class="clock" id="clock">--:--</h1>
+    <p class="date mono" id="dateLine">Loading…</p>
+  </div>
+
+  <form class="search-form" id="searchForm" action="https://www.google.com/search" method="GET" target="_blank">
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" name="q" placeholder="Search Google…" autofocus autocomplete="off">
+    </div>
+  </form>
+
+  <div class="weather-chip" id="weatherChip">
+    <span class="icon">🌤</span>
+    <span class="desc">Finding your weather…</span>
+  </div>
+
+  <section class="block">
+    <p class="block-label">Quick links</p>
+    <div class="grid" id="linksGrid"></div>
+  </section>
+
+  <section class="block">
+    <p class="block-label">News</p>
+    <div class="grid" id="newsGrid"></div>
+  </section>
+</main>
+
+<footer>your homepage · built with claude</footer>
+
+<script>
+/* ---------- Storage helpers ---------- */
+const LS_LINKS = 'startpage.links';
+const LS_NEWS  = 'startpage.news';
+
+const defaultLinks = [
+  { label:'Gmail', url:'https://mail.google.com' },
+  { label:'Calendar', url:'https://calendar.google.com' },
+  { label:'GitHub', url:'https://github.com' },
+  { label:'YouTube', url:'https://youtube.com' },
+  { label:'Drive', url:'https://drive.google.com' },
+  { label:'Maps', url:'https://maps.google.com' }
+];
+const defaultNews = [
+  { label:'BBC', url:'https://www.bbc.com/news' },
+  { label:'AP News', url:'https://apnews.com' },
+  { label:'NYT', url:'https://www.nytimes.com' },
+  { label:'The Guardian', url:'https://www.theguardian.com' }
+];
+
+function loadList(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    if(!raw) return fallback.slice();
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : fallback.slice();
+  }catch(e){ return fallback.slice(); }
+}
+function saveList(key, list){
+  try{ localStorage.setItem(key, JSON.stringify(list)); }catch(e){ console.error('Could not save', e); }
+}
+
+let links = loadList(LS_LINKS, defaultLinks);
+let news  = loadList(LS_NEWS, defaultNews);
+
+/* ---------- Rendering tiles ---------- */
+function faviconFor(url){
+  try{
+    const u = new URL(url);
+    return `https://www.google.com/s2/favicons?sz=64&domain=${u.hostname}`;
+  }catch(e){ return null; }
+}
+
+function renderGrid(containerId, list, storageKey, listRef){
+  const el = document.getElementById(containerId);
+  el.innerHTML = '';
+  list.forEach((item, idx) => {
+    const a = document.createElement('a');
+    a.className = 'tile';
+    a.href = item.url;
+    a.target = '_self';
+
+    const fav = faviconFor(item.url);
+    if(fav){
+      const img = document.createElement('img');
+      img.className = 'favicon';
+      img.src = fav;
+      img.alt = '';
+      img.onerror = () => { img.style.display='none'; };
+      a.appendChild(img);
+    } else {
+      const initial = document.createElement('div');
+      initial.className = 'initial';
+      initial.textContent = item.label.charAt(0).toUpperCase();
+      a.appendChild(initial);
+    }
+
+    const label = document.createElement('span');
+    label.textContent = item.label;
+    a.appendChild(label);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.className = 'remove';
+    removeBtn.textContent = '×';
+    removeBtn.type = 'button';
+    removeBtn.onclick = (e) => {
+      e.preventDefault(); e.stopPropagation();
+      listRef.splice(idx,1);
+      saveList(storageKey, listRef);
+      renderAll();
+    };
+    a.appendChild(removeBtn);
+
+    el.appendChild(a);
+  });
+
+  // add tile
+  const addTile = document.createElement('div');
+  addTile.className = 'add-tile';
+  addTile.textContent = '+';
+  addTile.onclick = () => openAddForm(containerId, storageKey, listRef);
+  el.appendChild(addTile);
+}
+
+function openAddForm(containerId, storageKey, listRef){
+  const el = document.getElementById(containerId);
+  const existing = el.querySelector('.add-form');
+  if(existing){ existing.remove(); return; }
+
+  const form = document.createElement('div');
+  form.className = 'add-form open';
+  form.innerHTML = `
+    <input type="text" placeholder="Label (e.g. Notion)" class="new-label">
+    <input type="text" placeholder="URL (e.g. https://notion.so)" class="new-url">
+    <button type="button">Add</button>
+  `;
+  form.querySelector('button').onclick = () => {
+    const labelInput = form.querySelector('.new-label');
+    const urlInput = form.querySelector('.new-url');
+    let url = urlInput.value.trim();
+    const label = labelInput.value.trim();
+    if(!label || !url) return;
+    if(!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    listRef.push({label, url});
+    saveList(storageKey, listRef);
+    renderAll();
+  };
+  el.appendChild(form);
+  form.querySelector('.new-label').focus();
+}
+
+function renderAll(){
+  renderGrid('linksGrid', links, LS_LINKS, links);
+  renderGrid('newsGrid', news, LS_NEWS, news);
+}
+renderAll();
+
+/* ---------- Edit mode ---------- */
+const editToggle = document.getElementById('editToggle');
+editToggle.onclick = () => {
+  document.body.classList.toggle('editing');
+  editToggle.classList.toggle('active');
+  editToggle.textContent = document.body.classList.contains('editing') ? 'Done editing' : 'Edit page';
+};
+
+/* ---------- Clock & greeting & sky ---------- */
+const clockEl = document.getElementById('clock');
+const dateEl = document.getElementById('dateLine');
+const greetingEl = document.getElementById('greeting');
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+
+function lerp(a,b,t){ return a + (b-a)*t; }
+function hexToRgb(hex){
+  const v = hex.replace('#','');
+  return [parseInt(v.substring(0,2),16), parseInt(v.substring(2,4),16), parseInt(v.substring(4,6),16)];
+}
+function rgbToHex(r,g,b){
+  return '#' + [r,g,b].map(x => Math.round(x).toString(16).padStart(2,'0')).join('');
+}
+function lerpColor(hex1,hex2,t){
+  const c1 = hexToRgb(hex1), c2 = hexToRgb(hex2);
+  return rgbToHex(lerp(c1[0],c2[0],t), lerp(c1[1],c2[1],t), lerp(c1[2],c2[2],t));
+}
+
+// Keyframes across the day: hour -> [bg1, bg2]
+const skyStops = [
+  { h:0,  bg1:'#10181D', bg2:'#1B2A33' },  // deep night
+  { h:5,  bg1:'#2C3B45', bg2:'#4A5A63' },  // pre-dawn
+  { h:7,  bg1:'#E7D7C6', bg2:'#DCE6E4' },  // dawn
+  { h:11, bg1:'#DCE6E4', bg2:'#EFF2ED' },  // morning
+  { h:15, bg1:'#DCE6E4', bg2:'#EFF2ED' },  // afternoon
+  { h:18, bg1:'#E3B98F', bg2:'#D9C7B8' },  // dusk
+  { h:20, bg1:'#3D4A52', bg2:'#2C3B45' },  // early night
+  { h:24, bg1:'#10181D', bg2:'#1B2A33' }
+];
+
+function updateSky(hourFloat){
+  let a = skyStops[0], b = skyStops[skyStops.length-1];
+  for(let i=0;i<skyStops.length-1;i++){
+    if(hourFloat >= skyStops[i].h && hourFloat <= skyStops[i+1].h){
+      a = skyStops[i]; b = skyStops[i+1]; break;
+    }
+  }
+  const span = b.h - a.h || 1;
+  const t = (hourFloat - a.h) / span;
+  const bg1 = lerpColor(a.bg1, b.bg1, t);
+  const bg2 = lerpColor(a.bg2, b.bg2, t);
+  document.documentElement.style.setProperty('--bg-1', bg1);
+  document.documentElement.style.setProperty('--bg-2', bg2);
+
+  // Flip ink color to light text when background is dark (night)
+  const isDark = hourFloat < 6 || hourFloat > 19.5;
+  document.documentElement.style.setProperty('--ink', isDark ? '#EDF1F0' : '#1F2B33');
+  document.documentElement.style.setProperty('--ink-soft', isDark ? '#AEBBBF' : '#4A5A63');
+  document.documentElement.style.setProperty('--card', isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.55)');
+  document.documentElement.style.setProperty('--card-border', isDark ? 'rgba(255,255,255,0.14)' : 'rgba(31,43,51,0.10)');
+}
+
+function greetingFor(hour){
+  if(hour < 5) return 'Still up';
+  if(hour < 12) return 'Good morning';
+  if(hour < 17) return 'Good afternoon';
+  if(hour < 21) return 'Good evening';
+  return 'Good night';
+}
+
+function tick(){
+  const now = new Date();
+  const h = now.getHours(), m = now.getMinutes(), s = now.getSeconds();
+  clockEl.textContent = `${pad(h)}:${pad(m)}`;
+  dateEl.textContent = now.toLocaleDateString(undefined, { weekday:'long', month:'long', day:'numeric' });
+  greetingEl.textContent = greetingFor(h);
+  updateSky(h + m/60);
+}
+tick();
+setInterval(tick, 1000 * 15);
+
+/* ---------- Weather (Open-Meteo, no API key, browser geolocation) ---------- */
+const weatherChip = document.getElementById('weatherChip');
+
+const weatherCodeMap = {
+  0:['☀️','Clear sky'], 1:['🌤','Mostly clear'], 2:['⛅','Partly cloudy'], 3:['☁️','Overcast'],
+  45:['🌫','Fog'], 48:['🌫','Fog'],
+  51:['🌦','Light drizzle'], 53:['🌦','Drizzle'], 55:['🌧','Dense drizzle'],
+  61:['🌧','Light rain'], 63:['🌧','Rain'], 65:['🌧','Heavy rain'],
+  71:['🌨','Light snow'], 73:['🌨','Snow'], 75:['❄️','Heavy snow'],
+  80:['🌦','Rain showers'], 81:['🌧','Rain showers'], 82:['⛈','Violent showers'],
+  95:['⛈','Thunderstorm'], 96:['⛈','Thunderstorm w/ hail'], 99:['⛈','Thunderstorm w/ hail']
+};
+
+function showWeatherMessage(msg){
+  weatherChip.classList.add('muted');
+  weatherChip.innerHTML = `<span class="desc">${msg}</span>`;
+}
+
+function loadWeather(lat, lon){
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&temperature_unit=fahrenheit`;
+  fetch(url)
+    .then(r => r.json())
+    .then(data => {
+      const cur = data.current;
+      if(!cur) throw new Error('no data');
+      const [icon, desc] = weatherCodeMap[cur.weather_code] || ['🌡','Unknown'];
+      weatherChip.classList.remove('muted');
+      weatherChip.innerHTML = `
+        <span class="icon">${icon}</span>
+        <span class="temp">${Math.round(cur.temperature_2m)}°F</span>
+        <span class="desc">${desc}</span>
+      `;
+    })
+    .catch(() => showWeatherMessage('Weather unavailable right now'));
+}
+
+if('geolocation' in navigator){
+  navigator.geolocation.getCurrentPosition(
+    pos => loadWeather(pos.coords.latitude, pos.coords.longitude),
+    () => showWeatherMessage('Enable location to see local weather'),
+    { timeout: 8000 }
+  );
+} else {
+  showWeatherMessage('Location not supported in this browser');
+}
+</script>
+</body>
+</html>
